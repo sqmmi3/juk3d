@@ -1,0 +1,19 @@
+spring:
+  profiles:
+    active: cloud # Change to 'local' for local use | Change to 'cloud' for production use
+  application:
+    name: twentyfourframes
+  jpa:
+    hibernate:
+      ddl-auto: create-drop # run it with none locally for once so that changes are applied, then switch to create-drop
+    properties:
+      hibernate:
+        '[auto_quote_keyword]': true
+        '[format_sql]': true
+    open-in-view: true
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 3000

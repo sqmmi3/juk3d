@@ -1,0 +1,25 @@
+spring:
+  config:
+    import: classpath:conf.yaml
+    activate:
+      on-profile: local
+  datasource:
+    url: ${datasource.url}
+    username: ${datasource.username}
+    password: ${datasource.password}
+
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        "[default_schema]": jukebox
+  flyway:
+    enabled: true
+    schemas: jukebox
+    default-schema: jukebox
+    table: flyway_schema_history
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    clean-disabled: false
+    validate-on-migrate: false

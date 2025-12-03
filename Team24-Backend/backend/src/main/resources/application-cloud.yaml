@@ -1,0 +1,26 @@
+spring:
+  config:
+    activate:
+      on-profile: cloud
+  datasource:
+    url: jdbc:postgresql://team24-database-dev:5432/sampledb
+    username: 24frames
+    password: 24frames
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        "[default_schema]": jukebox
+  flyway:
+    enabled: true
+    schemas: jukebox
+    default-schema: jukebox
+    table: flyway_schema_history
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    clean-disabled: false
+    validate-on-migrate: false
+cors:
+  allowed-origins:
+    - https://team24-frontend-main-itip-project24.apps.okd.ucll.cloud

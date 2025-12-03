@@ -1,0 +1,39 @@
+DROP TABLE IF EXISTS playlist_song;
+DROP TABLE IF EXISTS playlist;
+DROP TABLE IF EXISTS card;
+DROP TABLE IF EXISTS song;
+DROP TABLE IF EXISTS "user";
+DROP TABLE IF EXISTS tag;
+
+CREATE TABLE "user" (
+    id SERIAL PRIMARY KEY NOT NULL,
+    username VARCHAR(64) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(40) NOT NULL
+);
+
+CREATE TABLE tag (
+    id VARCHAR(25) PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES "user"(id)
+);
+
+CREATE TABLE song (
+    id SERIAL PRIMARY KEY NOT NULL, 
+    title VARCHAR(64) NOT NULL,
+    url VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE card (
+    id VARCHAR(25) NOT NULL PRIMARY KEY,
+    song_id INTEGER NOT NULL REFERENCES song(id)
+);
+
+CREATE TABLE playlist (
+    id SERIAL PRIMARY KEY NOT NULL,
+    user_id INTEGER NOT NULL REFERENCES "user"(id)
+);
+
+CREATE TABLE playlist_song ( 
+    playlist_id INTEGER NOT NULL,
+    song_id INTEGER NOT NULL
+);

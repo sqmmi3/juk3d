@@ -1,0 +1,32 @@
+DROP TABLE IF EXISTS playlist_song CASCADE;
+DROP TABLE IF EXISTS "playlist" CASCADE;
+DROP TABLE IF EXISTS "song" CASCADE;
+DROP TABLE IF EXISTS tag CASCADE;
+DROP TABLE IF EXISTS "user" CASCADE;
+
+
+CREATE TABLE tag (
+    id VARCHAR(25) PRIMARY KEY NOT NULL
+);
+
+CREATE TABLE song (
+    id SERIAL PRIMARY KEY NOT NULL, 
+    title VARCHAR(64) NOT NULL,
+    url VARCHAR(255) NOT NULL,
+    artist VARCHAR(255),
+    duration INTEGER
+);
+
+CREATE TABLE "user" (
+    id SERIAL PRIMARY KEY NOT NULL,
+    username VARCHAR(64) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(40) NOT NULL,
+    tag_id VARCHAR(255) REFERENCES tag(id)
+);  
+
+CREATE TABLE tag_song (
+    tag_id VARCHAR(25) REFERENCES tag(id) NOT NULL,
+    song_id INTEGER REFERENCES song(id) NOT NULL,  
+    PRIMARY KEY (tag_id, song_id)
+);
